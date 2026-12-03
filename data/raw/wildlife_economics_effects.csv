@@ -1,0 +1,13 @@
+effect,mass_class,reports,reports_with_cost,reports_with_aos,cost_adjusted_usd,aos_hours,cost_median_usd,aos_median_hours
+Precautionary Landing,lighter,5086,763,1535,35238682,289994.81,7490,4
+Precautionary Landing,heavier,4793,571,1301,503405968,78406.0,103639,12
+Aborted Take-off,lighter,1304,121,228,18454558,69865.15,25485,18
+Aborted Take-off,heavier,1984,121,446,71552658,14113.58,90700,3
+Engine Shutdown,lighter,181,68,68,20513559,40028.3,77238,72
+Engine Shutdown,heavier,396,126,149,284500086,19997.0,615600,48
+Other,lighter,1111,202,194,35599777,132030.8,22754,168
+Other,heavier,1545,162,310,116824880,27722.69,88500,21
+any effect recorded,lighter,7527,1118,1986,96083550,510388.26,10240,8
+any effect recorded,heavier,7954,815,1951,649206032,116607.32,102600,10
+none recorded,lighter,22132,1365,3061,46954302,387618.59,6780,3
+none recorded,heavier,208627,2060,10181,313441778,219784.15,26780,2

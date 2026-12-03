@@ -1,0 +1,134 @@
+segment,family,height_bucket,strikes,damaging,damage_rate_pct,ci95_low_pct,ci95_high_pct
+commercial,Bats,1-500,476,7,1.47,0.71,3.0
+commercial,Bats,1501-3000,132,3,2.27,0.78,6.47
+commercial,Bats,3000+,89,3,3.37,1.15,9.45
+commercial,Bats,501-1500,185,0,0.0,0,2.03
+commercial,Bats,ground,417,1,0.24,0.04,1.35
+commercial,Bats,unknown,2381,28,1.18,0.81,1.69
+commercial,Deer,1-500,9,5,55.56,26.66,81.12
+commercial,Deer,ground,343,248,72.3,67.34,76.77
+commercial,Deer,unknown,34,10,29.41,16.83,46.17
+commercial,Gulls & terns,1-500,2888,443,15.34,14.07,16.7
+commercial,Gulls & terns,1501-3000,258,79,30.62,25.31,36.49
+commercial,Gulls & terns,3000+,107,43,40.19,31.39,49.66
+commercial,Gulls & terns,501-1500,553,121,21.88,18.64,25.51
+commercial,Gulls & terns,ground,3751,415,11.06,10.1,12.11
+commercial,Gulls & terns,unknown,1259,180,14.3,12.47,16.34
+commercial,Herons & egrets,1-500,324,63,19.44,15.5,24.1
+commercial,Herons & egrets,1501-3000,33,17,51.52,35.22,67.5
+commercial,Herons & egrets,3000+,20,13,65.0,43.29,81.88
+commercial,Herons & egrets,501-1500,59,22,37.29,26.08,50.05
+commercial,Herons & egrets,ground,918,100,10.89,9.04,13.07
+commercial,Herons & egrets,unknown,280,48,17.14,13.18,21.99
+commercial,Other mammals,1-500,5,0,0.0,0,43.45
+commercial,Other mammals,501-1500,1,0,0.0,0,79.35
+commercial,Other mammals,ground,1331,52,3.91,2.99,5.09
+commercial,Other mammals,unknown,140,1,0.71,0.13,3.93
+commercial,Owls,1-500,358,39,10.89,8.07,14.55
+commercial,Owls,1501-3000,10,4,40.0,16.82,68.73
+commercial,Owls,3000+,4,2,50.0,15.0,85.0
+commercial,Owls,501-1500,22,2,9.09,2.53,27.82
+commercial,Owls,ground,1057,99,9.37,7.75,11.27
+commercial,Owls,unknown,383,48,12.53,9.58,16.23
+commercial,Pigeons & doves,1-500,1732,135,7.79,6.62,9.15
+commercial,Pigeons & doves,1501-3000,61,4,6.56,2.58,15.68
+commercial,Pigeons & doves,3000+,36,16,44.44,29.54,60.42
+commercial,Pigeons & doves,501-1500,155,14,9.03,5.46,14.59
+commercial,Pigeons & doves,ground,5195,255,4.91,4.35,5.53
+commercial,Pigeons & doves,unknown,2313,167,7.22,6.23,8.35
+commercial,Raptors,1-500,1748,400,22.88,20.97,24.91
+commercial,Raptors,1501-3000,300,188,62.67,57.07,67.95
+commercial,Raptors,3000+,120,72,60.0,51.06,68.32
+commercial,Raptors,501-1500,538,260,48.33,44.13,52.55
+commercial,Raptors,ground,4770,443,9.29,8.5,10.14
+commercial,Raptors,unknown,1663,247,14.85,13.22,16.64
+commercial,Shorebirds,1-500,1046,45,4.3,3.23,5.71
+commercial,Shorebirds,1501-3000,50,5,10.0,4.35,21.36
+commercial,Shorebirds,3000+,112,34,30.36,22.61,39.41
+commercial,Shorebirds,501-1500,91,8,8.79,4.52,16.4
+commercial,Shorebirds,ground,3197,64,2.0,1.57,2.55
+commercial,Shorebirds,unknown,1860,111,5.97,4.98,7.14
+commercial,Songbirds,1-500,7390,195,2.64,2.3,3.03
+commercial,Songbirds,1501-3000,1286,45,3.5,2.63,4.65
+commercial,Songbirds,3000+,1290,107,8.29,6.91,9.93
+commercial,Songbirds,501-1500,1523,25,1.64,1.11,2.41
+commercial,Songbirds,ground,17755,230,1.3,1.14,1.47
+commercial,Songbirds,unknown,20817,472,2.27,2.07,2.48
+commercial,Unidentified / other,1-500,23911,948,3.96,3.72,4.22
+commercial,Unidentified / other,1501-3000,10552,744,7.05,6.58,7.56
+commercial,Unidentified / other,3000+,11349,1010,8.9,8.39,9.44
+commercial,Unidentified / other,501-1500,11694,661,5.65,5.25,6.09
+commercial,Unidentified / other,ground,26561,1015,3.82,3.6,4.06
+commercial,Unidentified / other,unknown,41888,2773,6.62,6.39,6.86
+commercial,Waterfowl,1-500,1184,457,38.6,35.87,41.4
+commercial,Waterfowl,1501-3000,604,351,58.11,54.14,61.98
+commercial,Waterfowl,3000+,450,306,68.0,63.55,72.14
+commercial,Waterfowl,501-1500,744,324,43.55,40.03,47.14
+commercial,Waterfowl,ground,804,216,26.87,23.92,30.03
+commercial,Waterfowl,unknown,1121,354,31.58,28.92,34.36
+ga,Bats,1-500,35,0,0.0,0,9.89
+ga,Bats,1501-3000,20,1,5.0,0.89,23.61
+ga,Bats,3000+,5,0,0.0,0,43.45
+ga,Bats,501-1500,49,3,6.12,2.1,16.52
+ga,Bats,ground,5,0,0.0,0,43.45
+ga,Bats,unknown,55,3,5.45,1.87,14.85
+ga,Deer,1-500,89,73,82.02,72.77,88.62
+ga,Deer,ground,946,844,89.22,87.08,91.04
+ga,Deer,unknown,108,89,82.41,74.15,88.44
+ga,Gulls & terns,1-500,758,227,29.95,26.79,33.3
+ga,Gulls & terns,1501-3000,75,37,49.33,38.33,60.4
+ga,Gulls & terns,3000+,16,12,75.0,50.5,89.82
+ga,Gulls & terns,501-1500,225,117,52.0,45.49,58.44
+ga,Gulls & terns,ground,875,106,12.11,10.12,14.44
+ga,Gulls & terns,unknown,191,44,23.04,17.63,29.5
+ga,Herons & egrets,1-500,104,21,20.19,13.6,28.9
+ga,Herons & egrets,1501-3000,10,6,60.0,31.27,83.18
+ga,Herons & egrets,3000+,2,2,100.0,34.24,100
+ga,Herons & egrets,501-1500,22,17,77.27,56.56,89.88
+ga,Herons & egrets,ground,186,22,11.83,7.94,17.26
+ga,Herons & egrets,unknown,28,8,28.57,15.25,47.06
+ga,Other mammals,1-500,2,0,0.0,0,65.76
+ga,Other mammals,ground,320,84,26.25,21.73,31.33
+ga,Other mammals,unknown,47,9,19.15,10.42,32.54
+ga,Owls,1-500,55,17,30.91,20.28,44.03
+ga,Owls,1501-3000,4,1,25.0,4.56,69.94
+ga,Owls,3000+,1,0,0.0,0,79.35
+ga,Owls,501-1500,7,3,42.86,15.82,74.95
+ga,Owls,ground,85,6,7.06,3.28,14.56
+ga,Owls,unknown,27,5,18.52,8.18,36.7
+ga,Pigeons & doves,1-500,520,83,15.96,13.06,19.36
+ga,Pigeons & doves,1501-3000,17,6,35.29,17.31,58.7
+ga,Pigeons & doves,3000+,6,2,33.33,9.68,70.0
+ga,Pigeons & doves,501-1500,51,14,27.45,17.11,40.95
+ga,Pigeons & doves,ground,818,50,6.11,4.67,7.97
+ga,Pigeons & doves,unknown,172,15,8.72,5.36,13.89
+ga,Raptors,1-500,680,281,41.32,37.68,45.06
+ga,Raptors,1501-3000,237,195,82.28,76.91,86.61
+ga,Raptors,3000+,52,41,78.85,65.97,87.76
+ga,Raptors,501-1500,620,462,74.52,70.94,77.79
+ga,Raptors,ground,751,110,14.65,12.3,17.36
+ga,Raptors,unknown,309,88,28.48,23.74,33.75
+ga,Shorebirds,1-500,169,25,14.79,10.22,20.93
+ga,Shorebirds,1501-3000,10,3,30.0,10.78,60.32
+ga,Shorebirds,3000+,9,4,44.44,18.88,73.34
+ga,Shorebirds,501-1500,13,7,53.85,29.14,76.79
+ga,Shorebirds,ground,288,9,3.12,1.65,5.83
+ga,Shorebirds,unknown,84,4,4.76,1.87,11.61
+ga,Songbirds,1-500,1118,79,7.07,5.71,8.72
+ga,Songbirds,1501-3000,155,31,20.0,14.46,26.99
+ga,Songbirds,3000+,84,15,17.86,11.13,27.39
+ga,Songbirds,501-1500,312,52,16.67,12.94,21.2
+ga,Songbirds,ground,1214,36,2.97,2.15,4.08
+ga,Songbirds,unknown,632,35,5.54,4.01,7.6
+ga,Unidentified / other,1-500,3377,546,16.17,14.97,17.45
+ga,Unidentified / other,1501-3000,1818,439,24.15,22.24,26.17
+ga,Unidentified / other,3000+,817,255,31.21,28.13,34.47
+ga,Unidentified / other,501-1500,3292,767,23.3,21.89,24.77
+ga,Unidentified / other,ground,2624,215,8.19,7.2,9.31
+ga,Unidentified / other,unknown,4153,601,14.47,13.43,15.57
+ga,Waterfowl,1-500,498,286,57.43,53.05,61.7
+ga,Waterfowl,1501-3000,213,163,76.53,70.39,81.72
+ga,Waterfowl,3000+,108,81,75.0,66.07,82.21
+ga,Waterfowl,501-1500,348,258,74.14,69.29,78.46
+ga,Waterfowl,ground,334,122,36.53,31.54,41.82
+ga,Waterfowl,unknown,163,82,50.31,42.71,57.89

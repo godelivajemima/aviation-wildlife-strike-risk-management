@@ -1,0 +1,25 @@
+segment,family,strikes,damaging,damage_rate_pct,share_of_segment_strikes_pct
+all,Perching songbirds,88471,1331,1.5,41.32
+all,Pigeons & doves,26371,767,2.91,12.32
+all,"Raptors (hawks, falcons, vultures)",23721,2805,11.82,11.08
+all,"Shorebirds (plovers, killdeer)",18264,319,1.75,8.53
+all,Gulls & terns,16621,1837,11.05,7.76
+all,Other,9123,791,8.67,4.26
+all,"Waterfowl (geese, ducks)",8362,3020,36.12,3.91
+all,Bats,7284,49,0.67,3.4
+all,Owls,5491,228,4.15,2.56
+all,"Other mammals (coyotes, rabbits)",5286,137,2.59,2.47
+all,Herons & egrets,3526,340,9.64,1.65
+all,Deer,1573,1287,81.82,0.73
+commercial,Perching songbirds,50061,1074,2.15,48.94
+commercial,Pigeons & doves,9492,591,6.23,9.28
+commercial,"Raptors (hawks, falcons, vultures)",9139,1610,17.62,8.94
+commercial,Gulls & terns,8816,1281,14.53,8.62
+commercial,"Shorebirds (plovers, killdeer)",6356,267,4.2,6.21
+commercial,"Waterfowl (geese, ducks)",4907,2008,40.92,4.8
+commercial,Other,4519,525,11.62,4.42
+commercial,Bats,3680,42,1.14,3.6
+commercial,Owls,1834,194,10.58,1.79
+commercial,Herons & egrets,1634,263,16.1,1.6
+commercial,"Other mammals (coyotes, rabbits)",1457,51,3.5,1.42
+commercial,Deer,386,263,68.13,0.38

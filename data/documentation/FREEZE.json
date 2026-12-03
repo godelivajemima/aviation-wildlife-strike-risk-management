@@ -1,0 +1,33 @@
+{
+  "freeze_id": "2026-09-07",
+  "seed_generatedAt": "2026-09-07",
+  "seed_path": "server/data/wildlife-strikes.json",
+  "hub_total_all_years_incl_partial_2026": 354564,
+  "hub_damaging_all": 22210,
+  "sum_years_1990_2025_total": 343561,
+  "sum_years_1990_2025_damaging": 21816,
+  "year_2025_total": 24458,
+  "year_2025_damaging": 905,
+  "year_1995_damage_share_pct": 17.69,
+  "year_2025_damage_share_pct": 3.7,
+  "identified_family_strikes_segment_all": 214093,
+  "identified_share_of_hub_total_pct": 60.38,
+  "top_airport_total": {
+    "id": "KDEN",
+    "total": 11895,
+    "damaging": 253
+  },
+  "top_airport_damaging": {
+    "id": "KSMF",
+    "total": 4442,
+    "damaging": 491
+  },
+  "mourning_dove_strikes": 18520,
+  "top_phase": {
+    "name": "Approach",
+    "c": 90988
+  },
+  "n_models_ge_2000": 28,
+  "damage_definition": "DAMAGE_LEVEL IN ('M','M?','S','D')",
+  "commercial_definition": "AC_MASS IN ('3','4','5')"
+}

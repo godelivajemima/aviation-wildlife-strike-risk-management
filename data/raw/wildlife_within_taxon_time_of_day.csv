@@ -1,0 +1,120 @@
+segment,family,time_of_day,strikes,damaging,damage_rate_pct,ci95_low_pct,ci95_high_pct
+commercial,Bats,Dawn,21,0,0.0,0,15.46
+commercial,Bats,Day,232,4,1.72,0.67,4.35
+commercial,Bats,Dusk,74,0,0.0,0,4.94
+commercial,Bats,Night,1633,15,0.92,0.56,1.51
+commercial,Bats,unknown,1720,23,1.34,0.89,2.0
+commercial,Deer,Dawn,14,9,64.29,38.76,83.66
+commercial,Deer,Day,64,40,62.5,50.25,73.33
+commercial,Deer,Dusk,31,18,58.06,40.77,73.58
+commercial,Deer,Night,230,167,72.61,66.51,77.97
+commercial,Deer,unknown,47,29,61.7,47.43,74.21
+commercial,Gulls & terns,Dawn,431,80,18.56,15.17,22.5
+commercial,Gulls & terns,Day,6253,886,14.17,13.33,15.06
+commercial,Gulls & terns,Dusk,357,50,14.01,10.79,17.99
+commercial,Gulls & terns,Night,1091,159,14.57,12.6,16.79
+commercial,Gulls & terns,unknown,684,106,15.5,12.98,18.4
+commercial,Herons & egrets,Dawn,60,19,31.67,21.31,44.23
+commercial,Herons & egrets,Day,1074,134,12.48,10.63,14.59
+commercial,Herons & egrets,Dusk,50,9,18.0,9.77,30.8
+commercial,Herons & egrets,Night,279,67,24.01,19.38,29.36
+commercial,Herons & egrets,unknown,171,34,19.88,14.59,26.5
+commercial,Other mammals,Dawn,109,4,3.67,1.44,9.06
+commercial,Other mammals,Day,355,4,1.13,0.44,2.86
+commercial,Other mammals,Dusk,47,3,6.38,2.19,17.16
+commercial,Other mammals,Night,834,36,4.32,3.13,5.92
+commercial,Other mammals,unknown,132,6,4.55,2.1,9.56
+commercial,Owls,Dawn,102,9,8.82,4.71,15.92
+commercial,Owls,Day,206,27,13.11,9.17,18.4
+commercial,Owls,Dusk,82,7,8.54,4.2,16.59
+commercial,Owls,Night,1216,114,9.38,7.86,11.14
+commercial,Owls,unknown,228,37,16.23,12.01,21.57
+commercial,Pigeons & doves,Dawn,552,24,4.35,2.94,6.39
+commercial,Pigeons & doves,Day,5980,372,6.22,5.64,6.86
+commercial,Pigeons & doves,Dusk,620,29,4.68,3.28,6.64
+commercial,Pigeons & doves,Night,740,52,7.03,5.4,9.1
+commercial,Pigeons & doves,unknown,1600,114,7.12,5.96,8.49
+commercial,Raptors,Dawn,188,30,15.96,11.41,21.87
+commercial,Raptors,Day,7385,1331,18.02,17.16,18.92
+commercial,Raptors,Dusk,330,49,14.85,11.42,19.09
+commercial,Raptors,Night,296,42,14.19,10.67,18.62
+commercial,Raptors,unknown,940,158,16.81,14.55,19.33
+commercial,Shorebirds,Dawn,261,3,1.15,0.39,3.32
+commercial,Shorebirds,Day,3093,98,3.17,2.61,3.85
+commercial,Shorebirds,Dusk,316,12,3.8,2.19,6.52
+commercial,Shorebirds,Night,1439,75,5.21,4.18,6.48
+commercial,Shorebirds,unknown,1247,79,6.34,5.11,7.83
+commercial,Songbirds,Dawn,1020,30,2.94,2.07,4.17
+commercial,Songbirds,Day,25684,434,1.69,1.54,1.85
+commercial,Songbirds,Dusk,1447,32,2.21,1.57,3.11
+commercial,Songbirds,Night,6730,218,3.24,2.84,3.69
+commercial,Songbirds,unknown,15180,360,2.37,2.14,2.63
+commercial,Unidentified / other,Dawn,3087,165,5.34,4.61,6.2
+commercial,Unidentified / other,Day,49930,2389,4.78,4.6,4.98
+commercial,Unidentified / other,Dusk,3661,222,6.06,5.34,6.88
+commercial,Unidentified / other,Night,37945,2049,5.4,5.18,5.63
+commercial,Unidentified / other,unknown,31332,2326,7.42,7.14,7.72
+commercial,Waterfowl,Dawn,196,86,43.88,37.11,50.88
+commercial,Waterfowl,Day,1650,631,38.24,35.93,40.61
+commercial,Waterfowl,Dusk,309,126,40.78,35.44,46.34
+commercial,Waterfowl,Night,2056,938,45.62,43.48,47.78
+commercial,Waterfowl,unknown,696,227,32.61,29.24,36.19
+ga,Bats,Day,8,0,0.0,0,32.44
+ga,Bats,Dusk,10,1,10.0,1.79,40.42
+ga,Bats,Night,109,3,2.75,0.94,7.78
+ga,Bats,unknown,42,3,7.14,2.46,19.01
+ga,Deer,Dawn,20,16,80.0,58.4,91.93
+ga,Deer,Day,251,221,88.05,83.45,91.5
+ga,Deer,Dusk,136,114,83.82,76.72,89.07
+ga,Deer,Night,585,522,89.23,86.46,91.49
+ga,Deer,unknown,151,133,88.08,81.94,92.33
+ga,Gulls & terns,Dawn,76,16,21.05,13.4,31.5
+ga,Gulls & terns,Day,1733,443,25.56,23.56,27.67
+ga,Gulls & terns,Dusk,79,21,26.58,18.09,37.24
+ga,Gulls & terns,Night,177,45,25.42,19.58,32.31
+ga,Gulls & terns,unknown,75,18,24.0,15.75,34.78
+ga,Herons & egrets,Dawn,1,0,0.0,0,79.35
+ga,Herons & egrets,Day,298,51,17.11,13.26,21.8
+ga,Herons & egrets,Dusk,8,3,37.5,13.68,69.43
+ga,Herons & egrets,Night,31,18,58.06,40.77,73.58
+ga,Herons & egrets,unknown,14,4,28.57,11.72,54.65
+ga,Other mammals,Dawn,9,2,22.22,6.32,54.74
+ga,Other mammals,Day,118,21,17.8,11.94,25.68
+ga,Other mammals,Dusk,13,4,30.77,12.68,57.63
+ga,Other mammals,Night,194,49,25.26,19.66,31.81
+ga,Other mammals,unknown,35,17,48.57,32.99,64.43
+ga,Owls,Dawn,3,1,33.33,6.15,79.23
+ga,Owls,Day,25,1,4.0,0.71,19.54
+ga,Owls,Dusk,7,0,0.0,0,35.43
+ga,Owls,Night,130,27,20.77,14.68,28.53
+ga,Owls,unknown,14,3,21.43,7.57,47.59
+ga,Pigeons & doves,Dawn,91,6,6.59,3.06,13.65
+ga,Pigeons & doves,Day,1218,131,10.76,9.14,12.62
+ga,Pigeons & doves,Dusk,93,8,8.6,4.42,16.07
+ga,Pigeons & doves,Night,109,16,14.68,9.24,22.52
+ga,Pigeons & doves,unknown,73,9,12.33,6.62,21.8
+ga,Raptors,Dawn,29,8,27.59,14.7,45.72
+ga,Raptors,Day,2396,1098,45.83,43.84,47.83
+ga,Raptors,Dusk,63,17,26.98,17.58,39.03
+ga,Raptors,Night,45,14,31.11,19.53,45.67
+ga,Raptors,unknown,116,40,34.48,26.46,43.5
+ga,Shorebirds,Dawn,21,2,9.52,2.65,28.91
+ga,Shorebirds,Day,367,33,8.99,6.47,12.36
+ga,Shorebirds,Dusk,44,2,4.55,1.26,15.14
+ga,Shorebirds,Night,89,14,15.73,9.61,24.69
+ga,Shorebirds,unknown,52,1,1.92,0.34,10.12
+ga,Songbirds,Dawn,73,3,4.11,1.41,11.4
+ga,Songbirds,Day,2501,149,5.96,5.1,6.95
+ga,Songbirds,Dusk,142,10,7.04,3.87,12.48
+ga,Songbirds,Night,424,57,13.44,10.52,17.02
+ga,Songbirds,unknown,375,29,7.73,5.44,10.89
+ga,Unidentified / other,Dawn,290,47,16.21,12.41,20.89
+ga,Unidentified / other,Day,8687,1485,17.09,16.32,17.9
+ga,Unidentified / other,Dusk,574,122,21.25,18.1,24.79
+ga,Unidentified / other,Night,5000,892,17.84,16.8,18.93
+ga,Unidentified / other,unknown,1530,277,18.1,16.26,20.11
+ga,Waterfowl,Dawn,52,21,40.38,28.16,53.93
+ga,Waterfowl,Day,713,375,52.59,48.93,56.24
+ga,Waterfowl,Dusk,168,103,61.31,53.77,68.34
+ga,Waterfowl,Night,664,449,67.62,63.97,71.07
+ga,Waterfowl,unknown,67,44,65.67,53.73,75.91
