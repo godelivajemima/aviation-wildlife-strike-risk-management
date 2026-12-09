@@ -1,0 +1,4 @@
+Scenario,Assumed Strike Reduction (%),Expected Damaging Strikes Avoided,Remaining Expected Damaging Strikes,Overall Damage Burden Reduction (%)
+Conservative,10.0,198.96563004630744,4232.253816005249,4.490087491008733
+Moderate,20.0,397.9312600926149,4033.2881859589415,8.980174982017466
+Optimistic,30.0,596.8968901389222,3834.3225559126345,13.470262473026198

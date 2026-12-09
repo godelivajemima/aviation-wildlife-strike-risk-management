@@ -1,0 +1,24 @@
+{
+    "predictors": [
+        "ac_mass",
+        "stratum",
+        "size",
+        "animals_struck",
+        "height_bucket",
+        "time_of_day",
+        "speed_band_kt",
+        "phase_of_flight",
+        "decade"
+    ],
+    "selected_model": "Random Forest Regressor",
+    "sklearn_version": "1.6.1",
+    "random_state": 42,
+    "target_groups": [
+        "Unidentified bird, medium",
+        "Waterfowl",
+        "Raptors"
+    ],
+    "baseline_total": 4431.219446051557,
+    "baseline_target": 1989.6563004630743,
+    "prescriptive_total_strikes": 50023
+}
