@@ -3,6 +3,7 @@ from pathlib import Path
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import joblib
 import json
 
@@ -58,52 +59,56 @@ comparison, importance, historical_data, metadata = (
 predictors = metadata["predictors"]
 
 # --------------------------------------------------
-# 2. Page header
+# 2. Executive page header
 # --------------------------------------------------
 
-st.title("Damage Risk Prediction")
+st.html("""
+<div style="
+    background: linear-gradient(110deg, #102A43, #214F77);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+">
+    <div style="
+        color: #A6C8E8;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    ">
+        02 / PREDICTIVE ANALYTICS
+    </div>
 
-st.caption(
-    "Predictive Analytics | Random Forest Regressor"
-)
+    <div style="
+        color: #FFFFFF;
+        font-size: 34px;
+        font-weight: 750;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+    ">
+        Damage Risk Prediction
+    </div>
 
-st.markdown(
-    "Estimate the probability of aircraft damage "
-    "conditional on a reported wildlife strike "
-    "using wildlife and operational characteristics."
-)
+    <div style="
+        color: #D6E3F0;
+        font-size: 15px;
+        line-height: 1.6;
+    ">
+        Estimate the probability of aircraft damage
+        conditional on a reported wildlife strike
+        using wildlife and operational characteristics.
+    </div>
 
-st.divider()
-
-# --------------------------------------------------
-# 3. Model performance
-# --------------------------------------------------
-
-st.subheader("Selected Predictive Model")
-
-st.success(
-    "Random Forest Regressor — Selected Model"
-)
-
-st.markdown(
-    "The Random Forest Regressor was selected because "
-    "it achieved lower weighted MAE, weighted RMSE, "
-    "and binomial log loss than the baseline Binomial GLM."
-)
-
-st.dataframe(
-    comparison,
-    hide_index=True,
-    width="stretch"
-)
-
-st.caption(
-    "Model comparison is based on the held-out "
-    "testing dataset used for model selection. "
-    "Lower evaluation metrics indicate better performance."
-)
-
-st.divider()
+    <div style="
+        color: #A6C8E8;
+        font-size: 12px;
+        margin-top: 20px;
+    ">
+        Selected Model: Random Forest Regressor
+        | 9 Predictor Inputs
+    </div>
+</div>
+""")
 
 # --------------------------------------------------
 # 4. Interactive prediction form
@@ -156,13 +161,13 @@ with st.form("damage_prediction_form"):
             )
 
     submitted = st.form_submit_button(
-        "Estimate Damage Probability",
-        type="primary",
-        width="stretch"
-    )
+    "Estimate Damage Probability",
+    type="primary",
+    width="stretch"
+)
 
 # --------------------------------------------------
-# 5. Generate prediction
+# 5. Generate prediction and visualize results
 # --------------------------------------------------
 
 if submitted:
@@ -173,10 +178,10 @@ if submitted:
         columns=predictors
     )
 
-    # Apply the previously fitted encoder
+    # Apply fitted encoder
     encoded_input = encoder.transform(input_df)
 
-    # Generate predicted damage probability
+    # Generate damage probability
     probability = float(
         model.predict(encoded_input)[0]
     )
@@ -185,21 +190,108 @@ if submitted:
 
     st.subheader("Prediction Result")
 
-    result_col1, result_col2 = st.columns(2)
+    # Semantic result styling
+    st.html("""
+    <style>
+    .st-key-prediction_damage [data-testid="stMetric"] {
+        border-top-color: #D97706;
+    }
 
-    result_col1.metric(
-        "Estimated Damage Probability",
-        f"{probability_pct:.2f}%",
-        border=True
-    )
+    .st-key-prediction_nondamage [data-testid="stMetric"] {
+        border-top-color: #0D9488;
+    }
+    </style>
+    """)
 
-    result_col2.metric(
-        "Estimated Non-Damage Probability",
-        f"{100 - probability_pct:.2f}%",
-        border=True
-    )
+    gauge_col, result_col = st.columns([1.2, 1])
 
-    st.progress(probability)
+    # Probability gauge
+    with gauge_col:
+
+        gauge = go.Figure(
+            go.Indicator(
+                mode="gauge+number",
+                value=probability_pct,
+
+                number=dict(
+                    suffix="%",
+                    valueformat=".2f",
+                    font=dict(
+                        size=44,
+                        color=NAVY
+                    )
+                ),
+
+                title=dict(
+                    text="Estimated Damage Probability",
+                    font=dict(
+                        size=16,
+                        color=NAVY
+                    )
+                ),
+
+                gauge=dict(
+                    axis=dict(
+                        range=[0, 100],
+                        tickvals=[0, 25, 50, 75, 100],
+                        ticksuffix="%",
+                        tickfont=dict(
+                            color="#526779",
+                            size=11
+                        )
+                    ),
+
+                    bar=dict(
+                        color="#D97706",
+                        thickness=0.7
+                    ),
+
+                    bgcolor="#E5EBF1",
+                    borderwidth=0
+                )
+            )
+        )
+
+        gauge.update_layout(
+            height=300,
+            margin=dict(
+                l=35,
+                r=35,
+                t=65,
+                b=25
+            ),
+            paper_bgcolor="#FFFFFF",
+            font=dict(
+                family="Arial, sans-serif",
+                color=NAVY
+            )
+        )
+
+        st.plotly_chart(
+            gauge,
+            width="stretch",
+            theme=None,
+            config={"displayModeBar": False}
+        )
+
+    # Numerical probability results
+    with result_col:
+
+        with st.container(key="prediction_damage"):
+
+            st.metric(
+                "Estimated Damage Probability",
+                f"{probability_pct:.2f}%",
+                border=True
+            )
+
+        with st.container(key="prediction_nondamage"):
+
+            st.metric(
+                "Estimated Non-Damage Probability",
+                f"{100 - probability_pct:.2f}%",
+                border=True
+            )
 
     st.markdown(
         f"For the selected characteristics, the model "
@@ -208,8 +300,7 @@ if submitted:
         f"wildlife strike being reported."
     )
 
-    # Check whether the selected combination
-    # exists in the historical dataset
+    # Historical combination validation
     matching = historical_data.copy()
 
     for predictor, value in input_values.items():
@@ -257,6 +348,81 @@ if submitted:
             width="stretch"
         )
 
+else:
+
+    st.info(
+        "Select the strike characteristics above and "
+        "click Estimate Damage Probability to generate "
+        "a prediction."
+    )
+
+st.divider()
+
+# --------------------------------------------------
+# Model performance evidence
+# --------------------------------------------------
+
+st.subheader("Model Performance")
+
+st.caption(
+    "Evaluation results from the held-out testing "
+    "dataset used for model selection."
+)
+
+st.success(
+    "Random Forest Regressor — Selected Model"
+)
+
+performance = comparison.copy()
+
+rf_results = performance[
+    performance["Model"]
+    .astype(str)
+    .str.contains("Random Forest", case=False)
+].iloc[0]
+
+m1, m2, m3 = st.columns(3)
+
+m1.metric(
+    "Weighted MAE",
+    f"{rf_results['Weighted MAE']:.4f}",
+    border=True
+)
+
+m2.metric(
+    "Weighted RMSE",
+    f"{rf_results['Weighted RMSE']:.4f}",
+    border=True
+)
+
+m3.metric(
+    "Binomial Log Loss",
+    f"{rf_results['Binomial Log Loss']:.4f}",
+    border=True
+)
+
+st.markdown(
+    "The Random Forest Regressor achieved lower "
+    "weighted MAE, weighted RMSE, and binomial "
+    "log loss than the baseline Binomial GLM."
+)
+
+with st.expander(
+    "View Detailed Model Comparison",
+    expanded=False
+):
+
+    st.dataframe(
+        comparison,
+        hide_index=True,
+        width="stretch"
+    )
+
+    st.caption(
+        "Lower evaluation metrics indicate "
+        "better predictive performance."
+    )
+
 st.divider()
 
 # --------------------------------------------------
@@ -303,12 +469,41 @@ fig.update_traces(
     cliponaxis=False
 )
 
+# Highlight the two most influential predictors
+top_predictors = (
+    plot_data.nlargest(2, "Importance (%)")
+    ["Predictor Label"]
+    .tolist()
+)
+
+bar_colors = [
+    "#3478B8" if label in top_predictors
+    else "#A9BED2"
+    for label in plot_data["Predictor Label"]
+]
+
+fig.update_traces(
+    marker_color=bar_colors
+)
+
 fig.update_layout(
     template="plotly_white",
     height=480,
-    font=dict(color=NAVY, size=12),
-    margin=dict(l=20, r=60, t=20, b=30),
-    showlegend=False
+    paper_bgcolor="#FFFFFF",
+    plot_bgcolor="#FFFFFF",
+    font=dict(
+        family="Arial, sans-serif",
+        color=NAVY,
+        size=12
+    ),
+    margin=dict(
+        l=20,
+        r=60,
+        t=20,
+        b=30
+    ),
+    showlegend=False,
+    bargap=0.30
 )
 
 fig.update_xaxes(
@@ -321,7 +516,8 @@ fig.update_xaxes(
 
 st.plotly_chart(
     fig,
-    width="stretch"
+    width="stretch",
+    theme=None
 )
 
 # --------------------------------------------------
