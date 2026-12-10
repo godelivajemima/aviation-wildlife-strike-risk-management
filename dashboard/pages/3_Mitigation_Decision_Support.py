@@ -43,21 +43,57 @@ total_strikes = metadata["prescriptive_total_strikes"]
 target_share = baseline_target / baseline_total * 100
 
 # --------------------------------------------------
-# 2. Page header
+# 2. Executive page header
 # --------------------------------------------------
 
-st.title("Mitigation Decision Support")
+st.html("""
+<div style="
+    background: linear-gradient(110deg, #102A43, #214F77);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+">
+    <div style="
+        color: #A6C8E8;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    ">
+        03 / PRESCRIPTIVE ANALYTICS
+    </div>
 
-st.caption(
-    "Prescriptive Analytics | "
-    "Risk Prioritization and Scenario Simulation"
-)
+    <div style="
+        color: #FFFFFF;
+        font-size: 34px;
+        font-weight: 750;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+    ">
+        Mitigation Decision Support
+    </div>
 
-st.markdown(
-    "Identify priority wildlife groups, explore "
-    "recommended mitigation strategies, and evaluate "
-    "potential reductions in expected damaging strikes."
-)
+    <div style="
+        color: #D6E3F0;
+        font-size: 15px;
+        line-height: 1.6;
+    ">
+        Prioritize wildlife mitigation resources,
+        evaluate intervention strategies, and
+        quantify potential reductions in expected
+        damaging strikes.
+    </div>
+
+    <div style="
+        color: #A6C8E8;
+        font-size: 12px;
+        margin-top: 20px;
+    ">
+        Model-Based Risk Prioritization
+        | Interactive What-If Analysis
+    </div>
+</div>
+""")
 
 st.info(
     "This page uses model predictions from the held-out "
@@ -67,37 +103,69 @@ st.info(
 )
 
 # --------------------------------------------------
-# 3. KPI cards
+# 3. Executive KPI cards
 # --------------------------------------------------
+
+st.html("""
+<style>
+.st-key-prescriptive_volume [data-testid="stMetric"] {
+    border-top-color: #3478B8;
+}
+
+.st-key-prescriptive_damage [data-testid="stMetric"] {
+    border-top-color: #D97706;
+}
+
+.st-key-prescriptive_groups [data-testid="stMetric"] {
+    border-top-color: #3478B8;
+}
+
+.st-key-prescriptive_burden [data-testid="stMetric"] {
+    border-top-color: #D97706;
+}
+</style>
+""")
 
 k1, k2, k3, k4 = st.columns(4)
 
-k1.metric(
-    "Reported Strikes — Test Set",
-    f"{total_strikes:,.0f}",
-    border=True
-)
+with k1:
+    with st.container(key="prescriptive_volume"):
+        st.metric(
+            "Reported Strikes — Test Set",
+            f"{total_strikes:,.0f}",
+            border=True
+        )
 
-k2.metric(
-    "Expected Damaging Strikes",
-    f"{baseline_total:,.2f}",
-    border=True
-)
+with k2:
+    with st.container(key="prescriptive_damage"):
+        st.metric(
+            "Expected Damaging Strikes",
+            f"{baseline_total:,.2f}",
+            border=True
+        )
 
-k3.metric(
-    "Primary Mitigation Groups",
-    len(target_groups),
-    border=True
-)
+with k3:
+    with st.container(key="prescriptive_groups"):
+        st.metric(
+            "Primary Mitigation Groups",
+            len(target_groups),
+            border=True
+        )
 
-k4.metric(
-    "Targeted Damage Burden",
-    f"{target_share:.2f}%",
-    border=True
+with k4:
+    with st.container(key="prescriptive_burden"):
+        st.metric(
+            "Targeted Damage Burden",
+            f"{target_share:.2f}%",
+            border=True
+        )
+
+st.caption(
+    "Risk prioritization combines reported strike volume "
+    "and predicted conditional damage probability."
 )
 
 st.divider()
-
 # --------------------------------------------------
 # 4. Wildlife risk prioritization
 # --------------------------------------------------
@@ -110,6 +178,54 @@ st.markdown(
     "reported strike volume and predicted conditional "
     "damage probability."
 )
+
+# Highlight primary mitigation groups
+
+primary_groups = (
+    priority[
+        priority["stratum"].isin(target_groups)
+    ]
+    .sort_values(
+        "expected_damaging_strikes",
+        ascending=False
+    )
+    .reset_index(drop=True)
+)
+
+priority_columns = st.columns(3)
+
+for i, (_, group) in enumerate(primary_groups.iterrows()):
+
+    with priority_columns[i]:
+
+        with st.container(border=True):
+
+            st.caption(f"PRIORITY {i + 1:02d}")
+
+            st.markdown(
+                f"#### {group['stratum']}"
+            )
+
+            st.metric(
+                "Expected Damaging Strikes",
+                f"{group['expected_damaging_strikes']:,.2f}"
+            )
+
+            st.markdown(
+                f"**{group['damage_burden_share_pct']:.2f}%** "
+                "of total expected damage burden"
+            )
+
+            st.progress(
+                float(
+                    group["damage_burden_share_pct"] / 100
+                )
+            )
+
+            st.caption(
+                f"Predicted damage probability: "
+                f"{group['predicted_damage_rate_pct']:.2f}%"
+            )
 
 plot_data = priority.sort_values(
     "expected_damaging_strikes",
@@ -166,8 +282,15 @@ fig.update_traces(
 fig.update_layout(
     template="plotly_white",
     height=600,
-    font=dict(color=NAVY, size=12),
-    margin=dict(l=20, r=60, t=30, b=30),
+    paper_bgcolor="#FFFFFF",
+    plot_bgcolor="#FFFFFF",
+    font=dict(
+        family="Arial, sans-serif",
+        color=NAVY,
+        size=12
+    ),
+    margin=dict(l=20, r=60, t=40, b=30),
+    bargap=0.30,
     legend=dict(
         orientation="h",
         y=1.08,
@@ -185,7 +308,8 @@ fig.update_xaxes(
 
 st.plotly_chart(
     fig,
-    width="stretch"
+    width="stretch",
+    theme=None
 )
 
 # Detailed ranking table
@@ -273,18 +397,25 @@ strategies = pd.DataFrame([
     }
 ])
 
-st.dataframe(
-    strategies,
-    hide_index=True,
-    width="stretch",
-    column_config={
-        "Recommended Strategy":
-            st.column_config.TextColumn(
-                "Recommended Strategy",
-                width="large"
+strategy_columns = st.columns(2)
+
+for i, (_, strategy) in enumerate(strategies.iterrows()):
+
+    with strategy_columns[i % 2]:
+
+        with st.container(border=True):
+
+            st.caption(
+                strategy["Management Focus"].upper()
             )
-    }
-)
+
+            st.markdown(
+                f"#### {strategy['Wildlife Group']}"
+            )
+
+            st.markdown(
+                strategy["Recommended Strategy"]
+            )
 
 st.caption(
     "Deer remains a preventive control priority because "
@@ -295,33 +426,60 @@ st.caption(
 st.divider()
 
 # --------------------------------------------------
-# 6. Interactive mitigation scenario
+# 6. Interactive mitigation impact simulator
 # --------------------------------------------------
 
-st.subheader("Interactive Mitigation Scenario")
+st.subheader("Mitigation Impact Simulator")
 
-st.markdown(
-    "Adjust the assumed strike reduction percentage "
-    "for the three primary mitigation groups to "
-    "evaluate its potential impact."
+st.caption(
+    "Evaluate potential impact under hypothetical "
+    "strike reduction assumptions."
 )
 
-st.markdown(
-    "**Targeted wildlife groups:** "
-    + ", ".join(target_groups)
-)
+st.html("""
+<style>
+.st-key-scenario_avoided [data-testid="stMetric"] {
+    border-top-color: #0D9488;
+}
 
-reduction_pct = st.slider(
-    "Assumed Strike Reduction (%)",
-    min_value=0,
-    max_value=30,
-    value=20,
-    step=1,
-    help=(
-        "Hypothetical reduction in reported strike volume "
-        "among the three primary mitigation groups."
+.st-key-scenario_remaining [data-testid="stMetric"] {
+    border-top-color: #3478B8;
+}
+
+.st-key-scenario_reduction [data-testid="stMetric"] {
+    border-top-color: #0D9488;
+}
+</style>
+""")
+
+with st.container(border=True):
+
+    st.markdown("#### Scenario Configuration")
+
+    st.markdown(
+        "**Targeted wildlife groups:** "
+        + ", ".join(target_groups)
     )
-)
+
+    reduction_pct = st.slider(
+        "Assumed Strike Reduction (%)",
+        min_value=0,
+        max_value=30,
+        value=20,
+        step=1,
+        help=(
+            "Hypothetical reduction in reported strike "
+            "volume among the three primary mitigation "
+            "groups."
+        )
+    )
+
+    st.caption(
+        "Reference assumptions: Conservative 10% | "
+        "Moderate 20% | Optimistic 30%"
+    )
+
+# Preserve original scenario calculations
 
 reduction_rate = reduction_pct / 100
 
@@ -333,67 +491,168 @@ overall_reduction = (
     expected_avoided / baseline_total * 100
 )
 
+st.markdown("#### Estimated Scenario Impact")
+
 s1, s2, s3 = st.columns(3)
 
-s1.metric(
-    "Expected Damaging Strikes Avoided",
-    f"{expected_avoided:,.2f}",
-    border=True
-)
+with s1:
+    with st.container(key="scenario_avoided"):
+        st.metric(
+            "Expected Damaging Strikes Avoided",
+            f"{expected_avoided:,.2f}",
+            border=True
+        )
 
-s2.metric(
-    "Remaining Expected Damaging Strikes",
-    f"{remaining_expected:,.2f}",
-    border=True
-)
+with s2:
+    with st.container(key="scenario_remaining"):
+        st.metric(
+            "Remaining Expected Damaging Strikes",
+            f"{remaining_expected:,.2f}",
+            border=True
+        )
 
-s3.metric(
-    "Overall Damage Burden Reduction",
-    f"{overall_reduction:.2f}%",
-    border=True
-)
+with s3:
+    with st.container(key="scenario_reduction"):
+        st.metric(
+            "Overall Damage Burden Reduction",
+            f"{overall_reduction:.2f}%",
+            border=True
+        )
 
-# Baseline versus mitigation comparison
+# Baseline versus scenario visualization
 
 fig_scenario = go.Figure()
 
 fig_scenario.add_trace(
     go.Bar(
-        x=["Baseline", "Mitigation Scenario"],
-        y=[baseline_total, remaining_expected],
+        name="Remaining Expected Damage",
+        y=["Baseline", "Mitigation Scenario"],
+        x=[baseline_total, remaining_expected],
+        orientation="h",
         marker_color=[SECONDARY, PRIMARY],
         text=[
             f"{baseline_total:,.2f}",
             f"{remaining_expected:,.2f}"
         ],
-        textposition="outside",
-        cliponaxis=False
+        textposition="inside",
+        insidetextfont=dict(color=NAVY, size=13)
+    )
+)
+
+fig_scenario.add_trace(
+    go.Bar(
+        name="Expected Damage Avoided",
+        y=["Baseline", "Mitigation Scenario"],
+        x=[0, expected_avoided],
+        orientation="h",
+        marker_color="#0D9488",
+        text=[
+            "",
+            f"{expected_avoided:,.2f}"
+            if expected_avoided > 0 else ""
+        ],
+        textposition="inside",
+        insidetextfont=dict(
+            color="#FFFFFF",
+            size=13
+        )
     )
 )
 
 fig_scenario.update_layout(
     template="plotly_white",
-    height=380,
-    font=dict(color=NAVY, size=12),
-    yaxis_title="Expected Damaging Strikes",
-    yaxis_range=[0, baseline_total * 1.2],
-    margin=dict(l=20, r=30, t=30, b=30),
-    showlegend=False
+    barmode="stack",
+    height=300,
+    paper_bgcolor="#FFFFFF",
+    plot_bgcolor="#FFFFFF",
+    font=dict(
+        family="Arial, sans-serif",
+        color=NAVY,
+        size=12
+    ),
+    xaxis_title="Expected Damaging Strikes",
+    xaxis_range=[0, baseline_total * 1.05],
+    margin=dict(l=20, r=25, t=40, b=35),
+    legend=dict(
+        orientation="h",
+        x=0,
+        y=1.15
+    ),
+    bargap=0.45
+)
+
+fig_scenario.update_yaxes(
+    categoryorder="array",
+    categoryarray=[
+        "Baseline",
+        "Mitigation Scenario"
+    ],
+    autorange="reversed"
+)
+
+fig_scenario.update_xaxes(
+    gridcolor="#E5EBF1",
+    zeroline=False
 )
 
 st.plotly_chart(
     fig_scenario,
-    width="stretch"
+    width="stretch",
+    theme=None
 )
 
-st.markdown(
-    f"Under the assumed **{reduction_pct}% reduction** "
-    f"in reported strike volume among the targeted groups, "
-    f"approximately **{expected_avoided:,.2f} expected "
-    f"damaging strikes** could be avoided, equivalent "
-    f"to a **{overall_reduction:.2f}% reduction** in "
-    f"the overall expected damage burden."
+# Dynamic management impact statement
+
+st.html(f"""
+<div style="
+    background-color: #FFFFFF;
+    border: 1px solid #DCE4EC;
+    border-left: 5px solid #0D9488;
+    border-radius: 10px;
+    padding: 24px;
+    margin-top: 12px;
+    margin-bottom: 24px;
+">
+    <div style="
+        color: #0D9488;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+    ">
+        ESTIMATED MITIGATION IMPACT
+    </div>
+
+    <div style="
+        color: #102A43;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    ">
+        {overall_reduction:.2f}% potential reduction
+        in expected damage burden
+    </div>
+
+    <div style="
+        color: #526779;
+        font-size: 14px;
+        line-height: 1.7;
+    ">
+        Under an assumed {reduction_pct}% reduction
+        in reported strikes among the targeted groups,
+        approximately {expected_avoided:,.2f} expected
+        damaging strikes could be avoided within the
+        historical testing sample.
+    </div>
+</div>
+""")
+
+st.caption(
+    "Illustrative scenario under stated assumptions. "
+    "Not a forecast or a guaranteed intervention outcome."
 )
+
+st.divider()
 
 # --------------------------------------------------
 # 7. Reference scenarios
@@ -418,7 +677,7 @@ fig_reference = px.bar(
     x="Scenario",
     y="Expected Damaging Strikes Avoided",
     text_auto=".2f",
-    color_discrete_sequence=[PRIMARY],
+    color_discrete_sequence=["#0D9488"],
     category_orders={
         "Scenario": [
             "Conservative",
@@ -440,9 +699,16 @@ fig_reference.update_traces(
 fig_reference.update_layout(
     template="plotly_white",
     height=380,
-    font=dict(color=NAVY, size=12),
+    paper_bgcolor="#FFFFFF",
+    plot_bgcolor="#FFFFFF",
+    font=dict(
+        family="Arial, sans-serif",
+        color=NAVY,
+        size=12
+    ),
     margin=dict(l=20, r=30, t=30, b=30),
-    showlegend=False
+    showlegend=False,
+    bargap=0.40
 )
 
 fig_reference.update_yaxes(
@@ -456,7 +722,8 @@ fig_reference.update_yaxes(
 
 st.plotly_chart(
     fig_reference,
-    width="stretch"
+    width="stretch",
+    theme=None
 )
 
 st.divider()
@@ -487,20 +754,53 @@ st.markdown(
 
 st.subheader("Management Recommendation")
 
-st.markdown(
-    "Prioritize mitigation resources toward medium-sized "
-    "unidentified birds, waterfowl, and raptors while "
-    "maintaining preventive controls for high-damage-risk "
-    "wildlife such as deer."
-)
+st.html("""
+<div style="
+    background-color: #FFFFFF;
+    border: 1px solid #DCE4EC;
+    border-left: 5px solid #3478B8;
+    border-radius: 12px;
+    padding: 26px;
+    margin-bottom: 20px;
+">
+    <div style="
+        color: #3478B8;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-bottom: 12px;
+    ">
+        STRATEGIC RESOURCE ALLOCATION
+    </div>
 
-st.markdown(
-    "The moderate 20% strike reduction scenario may "
-    "serve as an illustrative planning benchmark. "
-    "Actual implementation should consider local "
-    "conditions, operational feasibility, costs, "
-    "and validated intervention effectiveness."
-)
+    <div style="
+        color: #102A43;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    ">
+        Prioritize expected damage burden while
+        maintaining preventive controls.
+    </div>
+
+    <div style="
+        color: #526779;
+        font-size: 14px;
+        line-height: 1.8;
+    ">
+        Direct primary mitigation resources toward
+        medium-sized unidentified birds, waterfowl,
+        and raptors. Maintain preventive measures
+        for high-damage-risk wildlife such as deer.
+        <br><br>
+        The moderate 20% strike reduction scenario
+        may serve as an illustrative planning benchmark.
+        Actual implementation should consider local
+        conditions, operational feasibility, costs,
+        and validated intervention effectiveness.
+    </div>
+</div>
+""")
 
 st.caption(
     "Source: FAA Wildlife Strike Data | Prescriptive Analytics"
