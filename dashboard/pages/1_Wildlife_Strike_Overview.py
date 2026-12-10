@@ -21,7 +21,7 @@ NAVY = "#102A43"
 
 # 2. Executive page header
 
-st.markdown("""
+st.html("""
 <div style="
     background: linear-gradient(110deg, #102A43, #214F77);
     border-radius: 14px;
@@ -66,7 +66,7 @@ st.markdown("""
         FAA Wildlife Strike Data | Historical Coverage: 1990–2026
     </div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 # 3. Interactive filters
 
@@ -525,7 +525,7 @@ with insight3:
         )
 
 # Management implication
-st.markdown("""
+st.html("""
 <div style="
     background-color: #FFFFFF;
     border: 1px solid #DCE4EC;
@@ -565,7 +565,7 @@ st.markdown("""
         identifying potential risk priorities.
     </div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 st.info(
     "These results describe reported wildlife strikes. "
