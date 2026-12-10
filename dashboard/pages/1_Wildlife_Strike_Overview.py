@@ -19,21 +19,54 @@ df = load_data()
 PRIMARY = "#3478B8"
 NAVY = "#102A43"
 
-# 2. Page header
+# 2. Executive page header
 
-st.title("Wildlife Strike Overview")
+st.markdown("""
+<div style="
+    background: linear-gradient(110deg, #102A43, #214F77);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+">
+    <div style="
+        color: #A6C8E8;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    ">
+        01 / DESCRIPTIVE ANALYTICS
+    </div>
 
-st.caption(
-    "Descriptive Analytics | Historical Wildlife Strike Patterns"
-)
+    <div style="
+        color: #FFFFFF;
+        font-size: 34px;
+        font-weight: 750;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+    ">
+        Wildlife Strike Overview
+    </div>
 
-st.markdown(
-    "Explore reported wildlife strikes and aircraft damage "
-    "patterns across wildlife groups, flight operations, "
-    "aircraft characteristics, and historical periods."
-)
+    <div style="
+        color: #D6E3F0;
+        font-size: 15px;
+        line-height: 1.6;
+    ">
+        Explore historical wildlife strike patterns,
+        aircraft damage severity, and operational risk
+        characteristics.
+    </div>
 
-st.divider()
+    <div style="
+        color: #A6C8E8;
+        font-size: 12px;
+        margin-top: 20px;
+    ">
+        FAA Wildlife Strike Data | Historical Coverage: 1990–2026
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 # 3. Interactive filters
 
@@ -85,31 +118,60 @@ damage_rate = (
     if total_strikes > 0 else 0
 )
 
+# Semantic KPI styling
+st.markdown("""
+<style>
+.st-key-overview_volume [data-testid="stMetric"] {
+    border-top-color: #3478B8;
+}
+
+.st-key-overview_damage [data-testid="stMetric"] {
+    border-top-color: #D97706;
+}
+
+.st-key-overview_nondamage [data-testid="stMetric"] {
+    border-top-color: #0D9488;
+}
+
+.st-key-overview_rate [data-testid="stMetric"] {
+    border-top-color: #D97706;
+}
+</style>
+""", unsafe_allow_html=True)
+
 k1, k2, k3, k4 = st.columns(4)
 
-k1.metric(
-    "Reported Strikes",
-    f"{total_strikes:,.0f}",
-    border=True
-)
+with k1:
+    with st.container(key="overview_volume"):
+        st.metric(
+            "Reported Strikes",
+            f"{total_strikes:,.0f}",
+            border=True
+        )
 
-k2.metric(
-    "Damaging Strikes",
-    f"{damaging_strikes:,.0f}",
-    border=True
-)
+with k2:
+    with st.container(key="overview_damage"):
+        st.metric(
+            "Damaging Strikes",
+            f"{damaging_strikes:,.0f}",
+            border=True
+        )
 
-k3.metric(
-    "Non-Damaging Strikes",
-    f"{non_damaging_strikes:,.0f}",
-    border=True
-)
+with k3:
+    with st.container(key="overview_nondamage"):
+        st.metric(
+            "Non-Damaging Strikes",
+            f"{non_damaging_strikes:,.0f}",
+            border=True
+        )
 
-k4.metric(
-    "Observed Damage Rate",
-    f"{damage_rate:.2f}%",
-    border=True
-)
+with k4:
+    with st.container(key="overview_rate"):
+        st.metric(
+            "Observed Damage Rate",
+            f"{damage_rate:.2f}%",
+            border=True
+        )
 
 st.caption(
     "Damage rate represents damaging strikes divided "
@@ -139,13 +201,60 @@ def summarize_by(column):
 
 def style_chart(fig, height=420):
 
+    # Identify damage-rate charts
+    x_title = fig.layout.xaxis.title.text or ""
+    y_title = fig.layout.yaxis.title.text or ""
+
+    is_damage_chart = (
+        "Damage Rate" in x_title
+        or "Damage Rate" in y_title
+    )
+
+    chart_color = (
+        "#D97706" if is_damage_chart
+        else "#3478B8"
+    )
+
+    fig.update_traces(
+        marker_color=chart_color,
+        marker_line_width=0,
+        selector=dict(type="bar")
+    )
+
     fig.update_layout(
         template="plotly_white",
         height=height,
-        font=dict(color=NAVY, size=12),
-        margin=dict(l=20, r=30, t=30, b=30),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial, sans-serif",
+            color=NAVY,
+            size=12
+        ),
+        margin=dict(
+            l=20,
+            r=30,
+            t=25,
+            b=35
+        ),
+        bargap=0.30,
         showlegend=False,
-        hoverlabel=dict(bgcolor="white")
+        hoverlabel=dict(
+            bgcolor="#102A43",
+            font_color="#FFFFFF"
+        )
+    )
+
+    fig.update_xaxes(
+        gridcolor="#E5EBF1",
+        zeroline=False,
+        automargin=True
+    )
+
+    fig.update_yaxes(
+        gridcolor="#E5EBF1",
+        zeroline=False,
+        automargin=True
     )
 
     return fig
@@ -176,7 +285,7 @@ with col1:
 
     st.plotly_chart(
         style_chart(fig, 350),
-        width="stretch"
+        width="stretch", theme=None
     )
 
 with col2:
@@ -200,7 +309,7 @@ with col2:
 
     st.plotly_chart(
         style_chart(fig, 350),
-        width="stretch"
+        width="stretch", theme=None
     )
 
 st.caption(
@@ -240,7 +349,7 @@ with col1:
 
     st.plotly_chart(
         style_chart(fig, 500),
-        width="stretch"
+        width="stretch", theme=None
     )
 
 with col2:
@@ -266,14 +375,12 @@ with col2:
 
     st.plotly_chart(
         style_chart(fig, 500),
-        width="stretch"
+        width="stretch", theme=None
     )
 
 st.divider()
 
-# --------------------------------------------------
 # 8. Operational characteristics
-# --------------------------------------------------
 
 st.subheader("Operational Risk Characteristics")
 
@@ -303,7 +410,7 @@ with col1:
 
     st.plotly_chart(
         style_chart(fig),
-        width="stretch"
+        width="stretch", theme=None
     )
 
 with col2:
@@ -328,14 +435,19 @@ with col2:
 
     st.plotly_chart(
         style_chart(fig),
-        width="stretch"
+        width="stretch", theme=None
     )
 
 st.divider()
 
-# 9. Dynamic analytical insights
+# 9. Executive analytical insights
 
-st.subheader("Key Insights")
+st.subheader("Executive Insights")
+
+st.caption(
+    "Key findings dynamically generated from the "
+    "currently selected historical records."
+)
 
 top_volume = wildlife.loc[
     wildlife["total_strikes"].idxmax()
@@ -349,29 +461,111 @@ top_phase = phase.loc[
     phase["damage_rate"].idxmax()
 ]
 
-st.markdown(
-    f"""
-- **Most frequently reported wildlife group:**
-  {top_volume['stratum']} with
-  {top_volume['total_strikes']:,.0f} reported strikes.
+insight1, insight2, insight3 = st.columns(3)
 
-- **Highest observed wildlife damage rate:**
-  {top_damage['stratum']} at
-  {top_damage['damage_rate']:.2f}%
-  ({top_damage['damaging_strikes']:,.0f} damaging strikes
-  out of {top_damage['total_strikes']:,.0f} reported strikes).
+with insight1:
+    with st.container(border=True):
 
-- **Flight phase with the highest observed damage rate:**
-  {top_phase['phase_of_flight']} at
-  {top_phase['damage_rate']:.2f}%.
-"""
-)
+        st.caption("STRIKE FREQUENCY")
 
-st.markdown(
-    "**Business Implication:** Wildlife management should "
-    "consider both reported strike volume and conditional "
-    "damage rates when identifying potential risk priorities."
-)
+        st.markdown(
+            f"#### {top_volume['stratum']}"
+        )
+
+        st.markdown(
+            f"**{top_volume['total_strikes']:,.0f} "
+            f"reported strikes**"
+        )
+
+        st.caption(
+            "Most frequently reported wildlife group "
+            "within the selected data."
+        )
+
+with insight2:
+    with st.container(border=True):
+
+        st.caption("WILDLIFE DAMAGE RATE")
+
+        st.markdown(
+            f"#### {top_damage['stratum']}"
+        )
+
+        st.markdown(
+            f"**{top_damage['damage_rate']:.2f}% "
+            f"observed damage rate**"
+        )
+
+        st.caption(
+            f"{top_damage['damaging_strikes']:,.0f} "
+            f"damaging strikes out of "
+            f"{top_damage['total_strikes']:,.0f} "
+            f"reported strikes."
+        )
+
+with insight3:
+    with st.container(border=True):
+
+        st.caption("OPERATIONAL DAMAGE RATE")
+
+        st.markdown(
+            f"#### {top_phase['phase_of_flight']}"
+        )
+
+        st.markdown(
+            f"**{top_phase['damage_rate']:.2f}% "
+            f"observed damage rate**"
+        )
+
+        st.caption(
+            f"{top_phase['damaging_strikes']:,.0f} "
+            f"damaging strikes out of "
+            f"{top_phase['total_strikes']:,.0f} "
+            f"reported strikes."
+        )
+
+# Management implication
+st.markdown("""
+<div style="
+    background-color: #FFFFFF;
+    border: 1px solid #DCE4EC;
+    border-left: 5px solid #3478B8;
+    border-radius: 10px;
+    padding: 24px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+">
+    <div style="
+        color: #3478B8;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+    ">
+        MANAGEMENT IMPLICATION
+    </div>
+
+    <div style="
+        color: #102A43;
+        font-size: 18px;
+        font-weight: 650;
+        margin-bottom: 8px;
+    ">
+        Frequency and damage severity require
+        different management priorities.
+    </div>
+
+    <div style="
+        color: #526779;
+        font-size: 14px;
+        line-height: 1.6;
+    ">
+        Wildlife management should consider both reported
+        strike volume and conditional damage rates when
+        identifying potential risk priorities.
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 st.info(
     "These results describe reported wildlife strikes. "
