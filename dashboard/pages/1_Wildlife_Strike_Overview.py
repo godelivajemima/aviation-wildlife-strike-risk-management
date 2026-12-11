@@ -3,6 +3,8 @@ from pathlib import Path
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 # 1. Load dataset
 
@@ -259,66 +261,160 @@ def style_chart(fig, height=420):
 
     return fig
 
+
 # 6. Historical strike patterns
 
 st.subheader("Historical Strike Patterns")
 
+st.markdown(
+    "**Reported Strike Volume and Observed Damage Rate**"
+)
+
 historical = summarize_by("decade").sort_values("decade")
 
-col1, col2 = st.columns(2)
+# Identify the incomplete historical period
+period_labels = [
+    period + "*" if period == "2020-2026" else period
+    for period in historical["decade"]
+]
 
-with col1:
+bar_colors = [
+    "#A6C8E8" if period == "2020-2026" else PRIMARY
+    for period in historical["decade"]
+]
 
-    st.markdown("**Reported Strikes by Historical Period**")
+# Create chart with two y-axes
+fig = make_subplots(
+    specs=[[{"secondary_y": True}]]
+)
 
-    fig = px.bar(
-        historical,
-        x="decade",
-        y="total_strikes",
-        text_auto=",.0f",
-        color_discrete_sequence=[PRIMARY],
-        labels={
-            "decade": "Historical Period",
-            "total_strikes": "Reported Strikes"
-        }
+# Reported strike volume
+fig.add_trace(
+    go.Bar(
+        x=period_labels,
+        y=historical["total_strikes"],
+        name="Reported Strikes",
+        marker_color=bar_colors,
+        text=[
+            f"{value:,.0f}"
+            for value in historical["total_strikes"]
+        ],
+        textposition="outside",
+        cliponaxis=False,
+        hovertemplate="Reported strikes: %{y:,.0f}<extra></extra>"
+    ),
+    secondary_y=False
+)
+
+# Observed damage rate
+fig.add_trace(
+    go.Scatter(
+        x=period_labels,
+        y=historical["damage_rate"],
+        name="Observed Damage Rate",
+        mode="lines+markers+text",
+        line=dict(
+            color="#D97706",
+            width=3
+        ),
+        marker=dict(
+            size=10,
+            color="#D97706",
+            line=dict(color="white", width=1)
+        ),
+        text=[
+            f"{value:.2f}%"
+            for value in historical["damage_rate"]
+        ],
+        textposition="bottom center",
+        textfont=dict(
+            color="#A65C00",
+            size=12
+        ),
+        hovertemplate="Damage rate: %{y:.2f}%<extra></extra>"
+    ),
+    secondary_y=True
+)
+
+# Chart layout
+fig.update_layout(
+    template="plotly_white",
+    height=450,
+    paper_bgcolor="#FFFFFF",
+    plot_bgcolor="#FFFFFF",
+    font=dict(
+        family="Arial, sans-serif",
+        color=NAVY,
+        size=12
+    ),
+    margin=dict(
+        l=30,
+        r=30,
+        t=65,
+        b=40
+    ),
+    bargap=0.45,
+    hovermode="x unified",
+    legend=dict(
+        orientation="h",
+        yanchor="bottom",
+        y=1.05,
+        xanchor="center",
+        x=0.5
     )
+)
 
-    st.plotly_chart(
-        style_chart(fig, 350),
-        width="stretch", theme=None
-    )
+# Left y-axis: reported strikes
+fig.update_yaxes(
+    title_text="Reported Strikes",
+    title_font_color=PRIMARY,
+    tickfont_color=PRIMARY,
+    tickformat="~s",
+    range=[
+        0,
+        max(historical["total_strikes"].max() * 1.25, 1)
+    ],
+    gridcolor="#E5EBF1",
+    zeroline=False,
+    secondary_y=False
+)
 
-with col2:
+# Right y-axis: observed damage rate
+fig.update_yaxes(
+    title_text="Observed Damage Rate (%)",
+    title_font_color="#D97706",
+    tickfont_color="#D97706",
+    ticksuffix="%",
+    range=[
+        0,
+        max(historical["damage_rate"].max() * 1.25, 1)
+    ],
+    showgrid=False,
+    zeroline=False,
+    secondary_y=True
+)
 
-    st.markdown("**Observed Damage Rate by Historical Period**")
+fig.update_xaxes(
+    title_text="Historical Period",
+    type="category",
+    showgrid=False
+)
 
-    fig = px.bar(
-        historical,
-        x="decade",
-        y="damage_rate",
-        text_auto=".2f",
-        color_discrete_sequence=[PRIMARY],
-        labels={
-            "decade": "Historical Period",
-            "damage_rate": "Damage Rate (%)"
-        }
-    )
-
-    fig.update_traces(texttemplate="%{y:.2f}%")
-    fig.update_yaxes(ticksuffix="%")
-
-    st.plotly_chart(
-        style_chart(fig, 350),
-        width="stretch", theme=None
-    )
+st.plotly_chart(
+    fig,
+    width="stretch",
+    theme=None
+)
 
 st.caption(
-    "The 2020-2026 period is incomplete and should not "
-    "be directly compared with complete decades in "
-    "terms of strike volume."
+    "*2020-2026 represents a partial decade. "
+    "Reported strike volumes for this period "
+    "should not be directly compared with "
+    "complete ten-year periods."
 )
 
 st.divider()
+
 
 # 7. Wildlife group analysis
 
